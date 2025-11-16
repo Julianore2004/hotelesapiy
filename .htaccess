@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /hotelesAPI/
+
+    # Ocultar extensiones .php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+
+    # Permitir acceso directo a archivos CSS, JS, imágenes
+    RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ [NC]
+    RewriteRule . - [L]
+
+    # Permitir acceso directo a archivos PHP específicos
+    RewriteCond %{REQUEST_URI} ^/hotelesAPI/(views|public|controllers|api_cliente)/ [NC]
+    RewriteRule . - [L]
+
+    # Redirigir rutas que no existen físicamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [L]
+</IfModule>
